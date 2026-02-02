@@ -1,34 +1,99 @@
-# Gradle files
-.gradle/
-build/
+lifeline-nurses/
+│
+├── index.html          (Home)
+├── about.html          (About Us)
+├── services.html       (Services)
+├── contact.html        (Contact)
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── lang.js         (Language switch)
+│
+├── images/
+│   └── logo.png
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Life Line Nurses Bureau</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-# Local configuration file (sdk path, etc)
-local.properties
+<header>
+  <img src="images/logo.png" class="logo">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('bn')">বাংলা</button>
+  </nav>
+</header>
 
-# Log/OS Files
-*.log
+<section class="hero">
+  <h1 data-en="24×7 Home Nursing & Aya Services"
+      data-bn="২৪ ঘণ্টা হোম নার্সিং ও আয়া পরিষেবা">
+  </h1>
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+  <p data-en="Government Registered | Serving for 24+ Years"
+     data-bn="সরকারি নথিভুক্ত | ২৪ বছরের অভিজ্ঞতা">
+  </p>
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+  <a href="tel:9433954620" class="btn">📞 Call Now</a>
+  <a href="https://wa.me/919433954620" class="btn green">💬 WhatsApp</a>
+</section>
 
-# Keystore files
-*.jks
-*.keystore
+<script src="js/lang.js"></script>
+</body>
+function setLang(lang) {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerText = el.getAttribute('data-' + lang);
+  });
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
 
-# Android Profiling
-*.hprof
+.logo {
+  height: 60px;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #0b5ed7;
+  font-weight: 500;
+}
+
+.hero {
+  padding: 80px;
+  text-align: center;
+  background: #f8f9fa;
+}
+
+.btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 14px 28px;
+  background: #0b5ed7;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.btn.green {
+  background: #198754;
+}
